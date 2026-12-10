@@ -71,3 +71,10 @@
   if (sel) sel.addEventListener('change', render);
   render();
 })();
+
+/* Load the evidence strip and side panel. */
+(function () {
+  var s = document.createElement("script");
+  s.src = "extras.js";
+  document.head.appendChild(s);
+})();

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12304A">
+<title>What the survey found | Ward Tax Desk</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="findings.css">
+<script src="findings.js" defer></script>
+</head>
+<body>
+<header class="site pad">
+  <div class="inner bar">
+    <a class="brandlink" href="./">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>
+      <span>Ward Tax Desk</span>
+    </a>
+    <a class="btn ghost-light" href="./">Back to the demo</a>
+  </div>
+</header>
+
+<section class="hero pad" aria-labelledby="h1">
+  <div class="inner">
+    <h1 id="h1">Loading the survey results</h1>
+    <p class="lede" id="lede"></p>
+
+    <div class="race" id="race" hidden>
+      <div class="lane">
+        <div class="lane-head"><span>Counter visit, with travel and waiting</span><b id="rcRead">0 min</b></div>
+        <div class="track"><i class="fill counter" id="rcFill"></i></div>
+      </div>
+      <div class="lane">
+        <div class="lane-head"><span>This site</span><b id="rwRead">0 s</b></div>
+        <div class="track"><i class="fill web" id="rwFill"></i></div>
+      </div>
+      <div class="race-foot">
+        <button class="btn light" id="runRace" type="button">Run the race</button>
+        <output id="raceMsg" aria-live="polite"></output>
+      </div>
+      <p class="fine" id="raceNote"></p>
+    </div>
+    <p class="err" id="loadErr" hidden>The results file could not be loaded. Open this page from the website, not from a downloaded copy.</p>
+  </div>
+</section>
+
+<main class="pad" id="main" hidden>
+  <div class="inner">
+
+    <section class="sec">
+      <div class="head"><h2>Who answered</h2><p>A small group, counted carefully.</p></div>
+      <div class="body">
+        <dl class="facts" id="facts"></dl>
+        <p class="plain" id="cleaning"></p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="head"><h2>Counter visits were long</h2><p>How long households said paying took last year, travel and waiting included.</p></div>
+      <div class="body">
+        <h3>Time taken</h3>
+        <div class="bars" id="bTime"></div>
+        <h3>How they paid last year</h3>
+        <div class="bars" id="bHow"></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="head"><h2>What got in the way</h2><p id="probNote"></p></div>
+      <div class="body">
+        <h3>Biggest problem when paying</h3>
+        <div class="bars" id="bProb"></div>
+        <h3>How they hear about the due date</h3>
+        <div class="bars" id="bRem"></div>
+        <p class="plain">Households could name more than one way. Two said they get no reminder at all.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="head"><h2>Phones were not the barrier</h2><p>Each dot is one household.</p></div>
+      <div class="body" id="dPhone"></div>
+    </section>
+
+    <section class="sec">
+      <div class="head"><h2>After the trial</h2><p id="afterNote"></p></div>
+      <div class="body">
+        <h3>How easy was the website? <span class="aside" id="easeMean"></span></h3>
+        <div class="hist" id="hEase" role="img" aria-label="Ease ratings from 1 to 5"></div>
+        <h3>Would they use it next time instead of the counter?</h3>
+        <div id="dUse"></div>
+        <h3>Language they chose</h3>
+        <div class="bars" id="bLang"></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="head"><h2>Fast on every payment method</h2><p id="trialNote"></p></div>
+      <div class="body">
+        <div class="strip" id="strip" role="img" aria-label="Time taken in each trial, from 0 to 120 seconds"></div>
+        <h3>Median seconds by payment method</h3>
+        <div class="bars methods" id="bMethod"></div>
+        <p class="plain" id="slowNote"></p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="head"><h2>Speed improved. Knowledge did not.</h2><p id="pairNote"></p></div>
+      <div class="body">
+        <div id="dPair"></div>
+        <p class="plain">After the trial, fewer of these households said they knew that house tax can be paid online. A trial that measures speed does not teach. Some answers may also come from misreading the question. The FAQ and the five languages on the site were added to close this gap, and the next round of the survey should test whether they do.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="head"><h2>What could a ward save?</h2><p>Change the numbers to match a ward you know.</p></div>
+      <div class="body">
+        <form class="calc" id="calc" onsubmit="return false">
+          <label>Households in the ward<input id="cHh" type="number" min="1" step="1" value="1000" inputmode="numeric"></label>
+          <label>Share who would switch (%)<input id="cShare" type="number" min="0" max="100" step="1" inputmode="numeric"></label>
+          <label>Minutes per counter visit<input id="cMin" type="number" min="1" step="1" inputmode="numeric"></label>
+          <label>Seconds to pay on the site<input id="cSec" type="number" min="1" step="1" inputmode="numeric"></label>
+        </form>
+        <p class="result" id="cOut" aria-live="polite"></p>
+        <p class="plain">One payment per household per year. This is an estimate from a small sample, not a forecast.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="head"><h2>How this was made</h2></div>
+      <div class="body prose">
+        <ol>
+          <li>Households answered a Google Form before the trial.</li>
+          <li>They paid a sample bill on the demo site. The site timed the payment and logged it to a Google Sheet.</li>
+          <li>They answered a second Google Form.</li>
+          <li>A Python script (<code>tools/analyze_survey.py</code>) cleaned the household codes, removed test entries and repeats, and wrote <code>data/findings.json</code>. This page reads that file.</li>
+        </ol>
+        <h3>Limits</h3>
+        <ul>
+          <li>The group is small and was not chosen at random, so the results describe these households only.</li>
+          <li>Counter times are the bands people picked, not measured times.</li>
+          <li>The site is a demo. No real payment was made, and the trial did not include travel.</li>
+        </ul>
+        <p class="plain" id="gen"></p>
+      </div>
+    </section>
+
+  </div>
+</main>
+<footer class="sitefoot pad"><div class="inner">Built for a college community project. Every name, number and receipt on the demo site is a sample.</div></footer>
+</body>
+</html>
