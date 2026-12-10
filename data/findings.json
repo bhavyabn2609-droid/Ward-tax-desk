@@ -1,0 +1,162 @@
+{
+  "generated": "2026-12-09",
+  "sample": {
+    "before_rows": 26,
+    "before_households": 19,
+    "before_no_code": 0,
+    "before_duplicates": 7,
+    "after_rows": 25,
+    "after_households": 22,
+    "after_no_code": 1,
+    "after_duplicates": 2,
+    "both": 16,
+    "trials": 24
+  },
+  "counter": {
+    "typical_min": 45.0,
+    "non_online_n": 14,
+    "over_30_n": 10
+  },
+  "before": {
+    "how_paid": {
+      "Don't Know": 4,
+      "Office Counter": 4,
+      "Online": 4,
+      "Bangalore One": 3,
+      "Bank Help Centre": 3,
+      "Did not Pay": 1
+    },
+    "time": {
+      "over 1 hour": 5,
+      "paid Online": 5,
+      "30 to 60 min": 5,
+      "15 to 30 min": 3,
+      "Under 15 min": 1
+    },
+    "knew_online": {
+      "yes": 10,
+      "n": 19
+    },
+    "knew_pid": {
+      "yes": 9,
+      "n": 19
+    },
+    "smartphone": {
+      "yes": 16,
+      "n": 19
+    },
+    "upi": {
+      "yes": 19,
+      "n": 19
+    },
+    "would_pay": {
+      "Yes": 13,
+      "Maybe": 6,
+      "No": 0
+    },
+    "reminders": {
+      "SMS": 9,
+      "Neighbours or Family": 8,
+      "WhatsApp": 4,
+      "None": 2
+    },
+    "problems": {
+      "Travelling to the office": 5,
+      "Queues and waiting": 4,
+      "Server or internet trouble": 3,
+      "Forgetting the due date": 1,
+      "Money": 1,
+      "No problem, or not sure": 4
+    },
+    "problems_n": 16
+  },
+  "after": {
+    "language": {
+      "English": 16,
+      "Kannada": 5,
+      "Hindi": 1
+    },
+    "ease": {
+      "1": 0,
+      "2": 0,
+      "3": 4,
+      "4": 12,
+      "5": 6
+    },
+    "ease_mean": 4.09,
+    "would_use": {
+      "Yes": 19,
+      "Maybe": 1,
+      "No": 2
+    },
+    "know_online": {
+      "yes": 11,
+      "n": 22
+    },
+    "know_pid": {
+      "yes": 13,
+      "n": 22
+    }
+  },
+  "paired": {
+    "n": 16,
+    "online": {
+      "before": 8,
+      "after": 5,
+      "gained": 2,
+      "lost": 5
+    },
+    "pid": {
+      "before": 8,
+      "after": 7,
+      "gained": 1,
+      "lost": 2
+    }
+  },
+  "trials": {
+    "n": 24,
+    "seconds": [
+      11.0,
+      11.0,
+      11.0,
+      13.0,
+      13.0,
+      13.0,
+      14.0,
+      15.0,
+      15.0,
+      18.0,
+      19.0,
+      19.0,
+      19.0,
+      25.0,
+      26.0,
+      29.0,
+      30.0,
+      31.0,
+      32.0,
+      32.0,
+      34.0,
+      43.0,
+      46.0,
+      114.0
+    ],
+    "median": 19.0,
+    "mean": 26.4,
+    "taps_mean": 7.3,
+    "by_method": {
+      "Card": {
+        "n": 7,
+        "median": 25.0
+      },
+      "Net banking": {
+        "n": 3,
+        "median": 26.0
+      },
+      "UPI": {
+        "n": 14,
+        "median": 14.5
+      }
+    }
+  }
+}
