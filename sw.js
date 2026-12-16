@@ -1,8 +1,8 @@
 /* Keeps the demo usable with a weak connection: always tries the network first,
    falls back to the last saved copy. Only same-site GET requests are handled,
    so the trial logging to Google Sheets is never touched. */
-var CACHE = 'ward-tax-desk-v1';
-var FILES = ['./', 'style.css', 'faq.js', 'extras.js', 'receipt.js', 'findings.html', 'findings.css', 'findings.js',
+var CACHE = 'ward-tax-desk-v2';
+var FILES = ['./', 'style.css', 'faq.js', 'extras.js', 'receipt.js', 'more.js', 'findings.html', 'findings.css', 'findings.js',
   'data/findings.json', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', function (e) {
