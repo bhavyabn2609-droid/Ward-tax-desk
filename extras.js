@@ -2,34 +2,34 @@
    Loaded by faq.js. Numbers come from data/findings.json (written by tools/analyze_survey.py).
    Nothing here touches the main script; every new element is marked data-notap so it is not counted as a trial tap. */
 (function () {
-  var D = { counter: { typical_min: 45 }, trials: { median: 19, n: 24 }, sample: { before_households: 19, after_households: 22, trials: 24 } };
+  var D = { counter: { typical_min: 45 }, trials: { median: 22, n: 52 }, sample: { before_rows: 73, after_rows: 53, trials: 52 } };
 
   var L = {
     en: { l1: 'At the counter: about {m} minutes.', l2: 'On this site: {s} seconds.',
       note: 'Counter time is what households told us, with travel and waiting. Site time is the median of {n} trials. Bars are drawn to the same scale.',
       more: 'See what the survey found', shareT: 'Tell a neighbour', shareB: 'Share on WhatsApp',
       shareM: 'You can pay house tax from your phone in about {s} seconds. Try the demo: {u}', inst: 'Install as an app',
-      sT: 'Behind the numbers', s1: '{a} households answered the first form', s2: '{b} households answered after the trial', s3: '{n} timed trials' },
+      sT: 'Behind the numbers', s1: '{a} responses to the first form', s2: '{b} responses after the trial', s3: '{n} timed trials' },
     hi: { l1: 'काउंटर पर: लगभग {m} मिनट।', l2: 'इस साइट पर: {s} सेकंड।',
       note: 'काउंटर का समय परिवारों ने बताया है, आने-जाने और इंतज़ार समेत। साइट का समय {n} ट्रायल का मध्य (median) समय है। दोनों पट्टियाँ एक ही पैमाने पर हैं।',
       more: 'सर्वे में क्या मिला देखें', shareT: 'पड़ोसी को बताएं', shareB: 'WhatsApp पर शेयर करें',
       shareM: 'आप फ़ोन से लगभग {s} सेकंड में हाउस टैक्स भर सकते हैं। डेमो देखें: {u}', inst: 'ऐप की तरह इंस्टॉल करें',
-      sT: 'आंकड़ों के पीछे', s1: '{a} परिवारों ने पहला फ़ॉर्म भरा', s2: '{b} परिवारों ने ट्रायल के बाद भरा', s3: '{n} समयबद्ध ट्रायल' },
+      sT: 'आंकड़ों के पीछे', s1: 'पहला फ़ॉर्म: {a} जवाब', s2: 'ट्रायल के बाद: {b} जवाब', s3: '{n} समयबद्ध ट्रायल' },
     kn: { l1: 'ಕೌಂಟರ್‌ನಲ್ಲಿ: ಸುಮಾರು {m} ನಿಮಿಷ.', l2: 'ಈ ಸೈಟ್‌ನಲ್ಲಿ: {s} ಸೆಕೆಂಡ್.',
       note: 'ಕೌಂಟರ್ ಸಮಯವನ್ನು ಮನೆಯವರು ತಿಳಿಸಿದ್ದು, ಪ್ರಯಾಣ ಮತ್ತು ಕಾಯುವಿಕೆ ಸೇರಿದೆ. ಸೈಟ್ ಸಮಯ {n} ಪ್ರಯೋಗಗಳ ಮಧ್ಯಮ (median) ಸಮಯ. ಎರಡೂ ಪಟ್ಟಿಗಳು ಒಂದೇ ಮಾಪಕದಲ್ಲಿವೆ.',
       more: 'ಸಮೀಕ್ಷೆಯಲ್ಲಿ ಏನು ಸಿಕ್ಕಿತು ನೋಡಿ', shareT: 'ನೆರೆಹೊರೆಯವರಿಗೆ ತಿಳಿಸಿ', shareB: 'WhatsApp ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ',
       shareM: 'ನೀವು ಮೊಬೈಲ್‌ನಿಂದ ಸುಮಾರು {s} ಸೆಕೆಂಡ್‌ನಲ್ಲಿ ಮನೆ ತೆರಿಗೆ ಪಾವತಿಸಬಹುದು. ಡೆಮೊ ನೋಡಿ: {u}', inst: 'ಆ್ಯಪ್‌ನಂತೆ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ',
-      sT: 'ಅಂಕಿಗಳ ಹಿಂದೆ', s1: '{a} ಮನೆಯವರು ಮೊದಲ ಫಾರ್ಮ್ ಭರ್ತಿ ಮಾಡಿದರು', s2: '{b} ಮನೆಯವರು ಪ್ರಯೋಗದ ನಂತರ ಭರ್ತಿ ಮಾಡಿದರು', s3: '{n} ಸಮಯ ಅಳೆದ ಪ್ರಯೋಗಗಳು' },
+      sT: 'ಅಂಕಿಗಳ ಹಿಂದೆ', s1: 'ಮೊದಲ ಫಾರ್ಮ್: {a} ಉತ್ತರಗಳು', s2: 'ಪ್ರಯೋಗದ ನಂತರ: {b} ಉತ್ತರಗಳು', s3: '{n} ಸಮಯ ಅಳೆದ ಪ್ರಯೋಗಗಳು' },
     te: { l1: 'కౌంటర్ వద్ద: సుమారు {m} నిమిషాలు.', l2: 'ఈ సైట్‌లో: {s} సెకన్లు.',
       note: 'కౌంటర్ సమయం ఇళ్లవారు చెప్పింది, ప్రయాణం మరియు నిరీక్షణతో కలిపి. సైట్ సమయం {n} ట్రయల్స్ మధ్యస్థ (median) సమయం. రెండు బార్లు ఒకే స్కేల్‌లో ఉన్నాయి.',
       more: 'సర్వేలో ఏమి తేలిందో చూడండి', shareT: 'పొరుగువారికి చెప్పండి', shareB: 'WhatsAppలో షేర్ చేయండి',
       shareM: 'మీరు ఫోన్‌తో సుమారు {s} సెకన్లలో ఇంటి పన్ను చెల్లించవచ్చు. డెమో చూడండి: {u}', inst: 'యాప్‌లా ఇన్‌స్టాల్ చేయండి',
-      sT: 'సంఖ్యల వెనుక', s1: '{a} ఇళ్లవారు మొదటి ఫారమ్ నింపారు', s2: '{b} ఇళ్లవారు ట్రయల్ తర్వాత నింపారు', s3: '{n} సమయం కొలిచిన ట్రయల్స్' },
+      sT: 'సంఖ్యల వెనుక', s1: 'మొదటి ఫారమ్: {a} సమాధానాలు', s2: 'ట్రయల్ తర్వాత: {b} సమాధానాలు', s3: '{n} సమయం కొలిచిన ట్రయల్స్' },
     ml: { l1: 'കൗണ്ടറിൽ: ഏകദേശം {m} മിനിറ്റ്.', l2: 'ഈ സൈറ്റിൽ: {s} സെക്കൻഡ്.',
       note: 'കൗണ്ടർ സമയം വീട്ടുകാർ പറഞ്ഞതാണ്, യാത്രയും കാത്തിരിപ്പും ഉൾപ്പെടെ. സൈറ്റ് സമയം {n} ട്രയലുകളുടെ മധ്യമ (median) സമയം. രണ്ട് ബാറുകളും ഒരേ സ്കെയിലിലാണ്.',
       more: 'സർവേയിൽ എന്ത് കണ്ടെത്തി എന്ന് കാണുക', shareT: 'അയൽക്കാരോട് പറയുക', shareB: 'WhatsApp-ൽ ഷെയർ ചെയ്യുക',
       shareM: 'നിങ്ങൾക്ക് ഫോണിൽ നിന്ന് ഏകദേശം {s} സെക്കൻഡിൽ വീട്ടുനികുതി അടയ്ക്കാം. ഡെമോ കാണുക: {u}', inst: 'ആപ്പ് പോലെ ഇൻസ്റ്റാൾ ചെയ്യുക',
-      sT: 'കണക്കുകൾക്ക് പിന്നിൽ', s1: '{a} വീട്ടുകാർ ആദ്യ ഫോം പൂരിപ്പിച്ചു', s2: '{b} വീട്ടുകാർ ട്രയലിന് ശേഷം പൂരിപ്പിച്ചു', s3: '{n} സമയം അളന്ന ട്രയലുകൾ' }
+      sT: 'കണക്കുകൾക്ക് പിന്നിൽ', s1: 'ആദ്യ ഫോം: {a} ഉത്തരങ്ങൾ', s2: 'ട്രയലിന് ശേഷം: {b} ഉത്തരങ്ങൾ', s3: '{n} സമയം അളന്ന ട്രയലുകൾ' }
   };
 
   var deferredInstall = null, hero, aside;
@@ -104,7 +104,7 @@
     document.getElementById('installBtn').textContent = t('inst');
     aside.querySelectorAll('h3')[1].textContent = t('sT');
     var ul = aside.querySelector('ul'); ul.textContent = '';
-    [['s1', { a: D.sample.before_households }], ['s2', { b: D.sample.after_households }], ['s3', { n: D.trials.n }]].forEach(function (x) {
+    [['s1', { a: D.sample.before_rows }], ['s2', { b: D.sample.after_rows }], ['s3', { n: D.trials.n }]].forEach(function (x) {
       var li = mk('li'); li.textContent = t(x[0], x[1]); ul.appendChild(li);
     });
   }
